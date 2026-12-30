@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Nguyễn Xuân Hải Vũ - Nhân viên sản xuất phim AI</title>
+  <meta name="description" content="Portfolio sản xuất video và phim AI của Nguyễn Xuân Hải Vũ: kiểm soát tính đồng nhất nhân vật, phân cảnh storyboard, dựng bối cảnh 3D và công cụ tự động hóa Google Flow." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 156px 1fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .portrait-wrap {
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #3b6e9c;
+      background: var(--surface-alt);
+      flex-shrink: 0;
+    }
+
+    .portrait-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 14%;
+      display: block;
+    }
+
+    .role-badge {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1e40af;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .hero-summary {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+      max-width: 780px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+    }
+
+    .contact-item strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: #1e3a8a;
+      color: #ffffff;
+      border: 1px solid #1e3a8a;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: #1e3a8a;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-alt);
+      border-color: #94a3b8;
+    }
+
+    /* Metrics Strip */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .metric-num {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1e3a8a;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    /* Workflow Section */
+    .section-header {
+      margin-bottom: 18px;
+    }
+
+    .section-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .section-header p {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .pipeline-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .step-index {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #1d4ed8;
+      margin-bottom: 6px;
+    }
+
+    .pipeline-step h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .pipeline-step p {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* Project Cards */
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin-bottom: 36px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .project-cat {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #1d4ed8;
+      margin-bottom: 4px;
+    }
+
+    .project-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .project-time {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .role-box {
+      background: #f8fafc;
+      border-left: 3px solid #1e3a8a;
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .role-box strong {
+      color: var(--ink);
+    }
+
+    .project-points {
+      list-style: none;
+      margin-bottom: 18px;
+      display: grid;
+      gap: 7px;
+    }
+
+    .project-points li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .project-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #2563eb;
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #1e293b;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Galleries */
+    .gallery-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .gallery-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .gallery-stickman {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .shot-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+
+    .shot-item img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .shot-item.vertical img {
+      aspect-ratio: 9 / 16;
+    }
+
+    .shot-caption {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      padding: 7px 10px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .links-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Tools Grid inside Project 5 */
+    .tools-subgrid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .tool-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tool-box h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .tool-box p {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-muted);
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 999;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 88vh;
+      border-radius: 10px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: left;
+        padding: 24px;
+      }
+      .metrics,
+      .pipeline-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gallery-3,
+      .tools-subgrid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-stickman {
+        grid-template-columns: 1fr;
+      }
+      .shot-item.vertical {
+        max-width: 260px;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+      body {
+        background: #ffffff;
+        font-size: 11.5px;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .hero,
+      .metric-card,
+      .pipeline-step,
+      .project-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .hero {
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+      .metrics {
+        margin-bottom: 18px;
+      }
+      .pipeline-grid {
+        margin-bottom: 20px;
+      }
+      .projects-list {
+        gap: 16px;
+      }
+      .project-card {
+        padding: 18px;
+      }
+      .btn:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="portrait-wrap">
+        <img src="assets/portrait.jpg" alt="Ảnh chân dung Nguyễn Xuân Hải Vũ" />
+      </div>
+      <div>
+        <span class="role-badge">Nhân viên sản xuất phim AI | AI Film Series Creator</span>
+        <h1>NGUYỄN XUÂN HẢI VŨ</h1>
+        <p class="hero-summary">
+          Sản xuất video và phim ngắn bằng AI theo quy trình khép kín: chuẩn hóa kịch bản phân cảnh, giữ đồng nhất ngoại hình nhân vật qua hệ thống ảnh tham chiếu (reference), kiểm soát tính liên tục bối cảnh bằng 2D/3D, xử lý chuyển động image-to-video, lồng tiếng AI và tự động hóa công cụ xuất file độ phân giải cao.
+        </p>
+        <div class="contact-row">
+          <span class="contact-item"><strong>Ngày sinh:</strong> 13/06/2003</span>
+          <span class="contact-item"><strong>Điện thoại / Zalo:</strong> 0366062242</span>
+          <span class="contact-item"><strong>Email:</strong> <a href="mailto:vuhaixuan13062003@gmail.com">vuhaixuan13062003@gmail.com</a></span>
+          <span class="contact-item"><strong>Khu vực:</strong> Định Công, Hà Nội</span>
+          <span class="contact-item"><strong>Web Portfolio:</strong> <a href="https://seastorm136.github.io/portfolio/">seastorm136.github.io/portfolio</a></span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://drive.google.com/drive/folders/1FKRqiWJ1MEa6rRomEjgQ3SblSAn6O73C" target="_blank" rel="noopener">
+            Mở toàn bộ kho thành phẩm trên Google Drive
+          </a>
+          <a class="btn btn-outline" href="https://flow.google.com/shared/tool/462d87b4-b9eb-44a4-b8c2-281c7973f380" target="_blank" rel="noopener">
+            Workflow làm video (Google Flow)
+          </a>
+          <a class="btn btn-outline" href="https://flow.google.com/shared/tool/a6f8f6ce-bc5e-4ad1-ad1f-a194d8d917c4" target="_blank" rel="noopener">
+            Tool Image-to-Video (Google Flow)
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- METRICS -->
+    <section class="metrics" aria-label="Số liệu sản phẩm thực tế">
+      <div class="metric-card">
+        <div class="metric-num">100+</div>
+        <div class="metric-label">Đoạn phân cảnh video AI có nhân vật đồng nhất ngoại hình, biểu cảm và góc máy</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">40 - 50</div>
+        <div class="metric-label">Video trực quan thực hiện trọn gói mọi khâu từ kịch bản, giọng đọc, nhạc nền đến hậu kỳ</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">3 Công cụ</div>
+        <div class="metric-label">2 Google Flow Tool tự động hóa sinh ảnh, video và 1 Extension tải tự động 1080p / 4K</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">2D &amp; 3D</div>
+        <div class="metric-label">Kết hợp AI Image/Video với dựng bối cảnh 3D đa góc máy để cố định không gian cảnh quay</div>
+      </div>
+    </section>
+
+    <!-- PIPELINE -->
+    <section aria-labelledby="pipeline-heading">
+      <div class="section-header">
+        <h2 id="pipeline-heading">Quy trình sản xuất và kiểm soát chất lượng hình ảnh</h2>
+        <p>Tập trung giải quyết bài toán đồng nhất nhân vật, tính liên tục không gian và loại bỏ lỗi biến dạng AI giữa các cảnh quay.</p>
+      </div>
+      <div class="pipeline-grid">
+        <div class="pipeline-step">
+          <div class="step-index">Bước 01</div>
+          <h3>Kịch bản &amp; Phân cảnh</h3>
+          <p>Chuyển nội dung thành phân cảnh chi tiết theo cỡ cảnh (toàn, trung, cận, đặc tả). Viết bộ skill trên Gemini để chuẩn hóa cấu trúc kịch bản và sinh prompt đồng bộ.</p>
+        </div>
+        <div class="pipeline-step">
+          <div class="step-index">Bước 02</div>
+          <h3>Đồng nhất Nhân vật &amp; Bối cảnh</h3>
+          <p>Sử dụng ảnh tham chiếu (reference phông xanh) để giữ nguyên khuôn mặt, trang phục nhân vật khi ghép vào bối cảnh 2D AI hoặc bối cảnh dựng 3D.</p>
+        </div>
+        <div class="pipeline-step">
+          <div class="step-index">Bước 03</div>
+          <h3>Image-to-Video &amp; Kiểm lỗi AI</h3>
+          <p>Sinh chuyển động, hội thoại, tương tác trên Google Flow. Rà soát và xử lý lỗi biến dạng khuôn mặt, lỗi bàn tay, sai lệch ánh sáng hoặc chuyển động thiếu tự nhiên.</p>
+        </div>
+        <div class="pipeline-step">
+          <div class="step-index">Bước 04</div>
+          <h3>Âm thanh, Hậu kỳ &amp; Xuất 4K</h3>
+          <p>Tạo lời thoại bằng ElevenLabs, nhạc nền không lời bằng Google Flow Music, hiệu ứng trên Antigravity, dựng trên Adobe Premiere Pro và xuất 1080p/4K qua Extension riêng.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section aria-labelledby="projects-heading">
+      <div class="section-header">
+        <h2 id="projects-heading">Danh mục dự án và vai trò cá nhân</h2>
+        <p>Bấm vào từng ảnh để phóng to chi tiết, hoặc bấm vào các nút liên kết để mở thư mục video gốc trên Google Drive.</p>
+      </div>
+
+      <div class="projects-list">
+        <!-- PROJECT 1 -->
+        <article class="project-card">
+          <div class="project-top">
+            <div>
+              <div class="project-cat">Dự án 01 | Series Video Bài Học Có Nhân Vật (Lớp 3 &amp; Lớp 4)</div>
+              <h3 class="project-title">Sản xuất phân cảnh video AI đồng nhất nhân vật và bối cảnh</h3>
+            </div>
+            <span class="project-time">Edulive Toàn Cầu | 05/2026 - 12/2026</span>
+          </div>
+
+          <div class="role-box">
+            <strong>Vai trò cá nhân:</strong> Biên kịch phân cảnh, thiết kế bộ skill sinh kịch bản và prompt tự động, tạo toàn bộ ảnh bối cảnh, đưa nhân vật vào bối cảnh từ bộ nhân vật tham chiếu (reference phông xanh có sẵn của dự án), dựng storyboard và trực tiếp sản xuất hơn 100 đoạn video phân cảnh AI (trung bình khoảng 25 đoạn thô cho mỗi tập dài 2 - 3 phút). Khâu ghép nối bản Final Video cuối cùng do đồng nghiệp hậu kỳ phụ trách; cá nhân thực hành Adobe Premiere Pro để hỗ trợ khi phát sinh nhu cầu.
+          </div>
+
+          <ul class="project-points">
+            <li>Duy trì tính liên tục giữa các shot trong cùng tập phim: giữ cố định bố cục đạo cụ trong phòng, hướng ánh sáng, trang phục và tỷ lệ nhân vật khi chuyển từ cảnh toàn sang đặc tả và trung cận.</li>
+            <li>Xây dựng hệ thống bối cảnh cố định theo từng tuyến nhân vật (phòng khách, góc học tập, tiệm bánh, sân nhà, bến thuyền quê) để tái sử dụng xuyên suốt nhiều tập.</li>
+            <li>Kiểm soát biểu cảm khuôn mặt và cử chỉ tay của nhân vật trong các cảnh hội thoại, giải quyết tình huống.</li>
+          </ul>
+
+          <div class="tags-row">
+            <span class="tag">Google Flow (Image-to-Video)</span>
+            <span class="tag">Gemini + Custom Skills</span>
+            <span class="tag">ChatGPT Image</span>
+            <span class="tag">Character Reference Continuity</span>
+            <span class="tag">Storyboard đa cỡ cảnh</span>
+          </div>
+
+          <div class="gallery-3">
+            <figure class="shot-item">
+              <img src="assets/sb_01.jpg" alt="Cảnh toàn lớp học với 3 nhân vật trước bảng trắng" />
+              <figcaption class="shot-caption">Shot S01 (Cảnh toàn): Thiết lập không gian lớp học, vị trí 3 nhân vật và bảng đạo cụ</figcaption>
+            </figure>
+            <figure class="shot-item">
+              <img src="assets/sb_03.jpg" alt="Cảnh đặc tả mặt bảng Đường tàu tí hon" />
+              <figcaption class="shot-caption">Shot S03 (Đặc tả): Cận chính diện sơ đồ trên bảng, giữ nguyên chi tiết Ga A - B - C</figcaption>
+            </figure>
+            <figure class="shot-item">
+              <img src="assets/sb_05.jpg" alt="Cảnh trung cận nhân vật suy nghĩ trước bảng" />
+              <figcaption class="shot-caption">Shot S05 (Trung cận): Giữ đồng nhất khuôn mặt, trang phục nhân vật và nền bảng phía sau</figcaption>
+            </figure>
+          </div>
+
+          <div class="gallery-2">
+            <figure class="shot-item">
+              <img src="assets/bg_livingroom.jpg" alt="Bối cảnh AI phòng khách gia đình Việt Nam" />
+              <figcaption class="shot-caption">Bối cảnh cố định 01: Phòng khách nhà Bi và Na (tạo bằng AI phục vụ chuỗi tập phim)</figcaption>
+            </figure>
+            <figure class="shot-item">
+              <img src="assets/bg_lotuspond.jpg" alt="Bối cảnh AI bến thuyền đầm sen quê Ông nội" />
+              <figcaption class="shot-caption">Bối cảnh cố định 09: Bến thuyền đầm sen quê Ông nội</figcaption>
+            </figure>
+          </div>
+
+          <div class="links-bar">
+            <a class="btn btn-primary" href="https://drive.google.com/drive/folders/1Zrm9myiG3LYBcW6-6bMvJhpZOzmhqGOc" target="_blank" rel="noopener">Xem các đoạn video Phân cảnh (Lớp 3)</a>
+            <a class="btn btn-outline" href="https://drive.google.com/drive/folders/1KrdidReg19JjhcUlJ_XJhsco32ZcJHsR" target="_blank" rel="noopener">Xem thư mục Storyboard</a>
+            <a class="btn btn-outline" href="https://drive.google.com/drive/folders/188Qo6elwu1oLr1ABYCHM7nDpv2kTqaaZ" target="_blank" rel="noopener">Xem bộ Ảnh Bối cảnh</a>
+            <a class="btn btn-outline" href="https://drive.google.com/drive/folders/1EEUhMhV_PGo8-pzpbxAcL_0XA2CNSY4d" target="_blank" rel="noopener">Thư mục tổng Video lý thuyết (Lớp 3 &amp; 4)</a>
+          </div>
+        </article>
+
+        <!-- PROJECT 2 -->
+        <article class="project-card">
+          <div class="project-top">
+            <div>
+              <div class="project-cat">Dự án 02 | Sản Xuất Trọn Gói Toàn Bộ Các Khâu (40 - 50 Video)</div>
+              <h3 class="project-title">Chuỗi video trực quan hóa kiến thức không nhân vật (Lớp 3 &amp; Lớp 4)</h3>
+            </div>
+            <span class="project-time">Edulive Toàn Cầu | 05/2026 - 12/2026</span>
+          </div>
+
+          <div class="role-box">
+            <strong>Vai trò cá nhân:</strong> Thực hiện độc lập 100% toàn bộ quy trình sản xuất cho 40 - 50 video hoàn chỉnh, bao gồm: viết kịch bản, thiết kế storyboard, tạo hình ảnh minh họa và thumbnail, tạo chuyển động, sinh giọng đọc AI bằng ElevenLabs, tạo nhạc nền không lời bằng Google Flow Music, làm hiệu ứng trực quan trên Google Antigravity và dựng hậu kỳ xuất thành phẩm Final Video.
+          </div>
+
+          <ul class="project-points">
+            <li>Kiểm soát trọn vẹn nhịp độ hình ảnh khớp với lời dẫn giọng đọc ElevenLabs và nhạc nền để học sinh tiểu học dễ theo dõi.</li>
+            <li>Tổ chức hệ thống tài nguyên bài bản theo từng bài học: Storyboard, Hình ảnh, Chuyển động, Audio, Thumbnail và Final Video.</li>
+          </ul>
+
+          <div class="tags-row">
+            <span class="tag">Sản xuất trọn gói (End-to-End)</span>
+            <span class="tag">ElevenLabs Voice</span>
+            <span class="tag">Google Flow Music</span>
+            <span class="tag">Google Antigravity</span>
+            <span class="tag">Adobe Premiere Pro</span>
+          </div>
+
+          <div class="gallery-2">
+            <figure class="shot-item">
+              <img src="assets/trucquan_1.jpg" alt="Khung hình mở đầu Bài 26 Dạng 1" />
+              <figcaption class="shot-caption">Thiết kế khung hình tiêu đề &amp; trực quan hóa bài học (Bài 26 - Dạng 1)</figcaption>
+            </figure>
+            <figure class="shot-item">
+              <img src="assets/trucquan_2.jpg" alt="Khung hình mở đầu Bài 26 Dạng 4" />
+              <figcaption class="shot-caption">Đồng bộ phong cách trình bày thị giác xuyên suốt chuỗi bài học (Bài 26 - Dạng 4)</figcaption>
+            </figure>
+          </div>
+
+          <div class="links-bar">
+            <a class="btn btn-primary" href="https://drive.google.com/drive/folders/1pq5-9erqlCpbvmFD_vVmNwWXerTolDyu" target="_blank" rel="noopener">Xem Final Video hoàn chỉnh (Lớp 3)</a>
+            <a class="btn btn-outline" href="https://drive.google.com/drive/folders/1fKHfRkKdNHdAXwUfV6xN0Kk1T6whrqV3" target="_blank" rel="noopener">Xem Final Video hoàn chỉnh (Lớp 4)</a>
+            <a class="btn btn-outline" href="https://drive.google.com/drive/folders/1B_NKEFWMh-BArZrwGnXYQvEIKXwkedoq" target="_blank" rel="noopener">Mở toàn bộ thư mục Video trực quan</a>
+          </div>
+        </article>
+
+        <!-- PROJECT 3 -->
+        <article class="project-card">
+          <div class="project-top">
+            <div>
+              <div class="project-cat">Dự án 03 | Phim Ngắn Hoạt Hình AI Định Dạng Dọc (9:16 Short Film)</div>
+              <h3 class="project-title">Phim ngắn Stickman AI sản xuất hoàn toàn bằng công cụ AI</h3>
+            </div>
+            <span class="project-time">Dự án phim ngắn | 12/2026</span>
+          </div>
+
+          <div class="gallery-stickman">
+            <figure class="shot-item vertical">
+              <img src="assets/stickman_f1.jpg" alt="Khung hình dọc 9:16 trích từ phim ngắn Stickman AI" />
+              <figcaption class="shot-caption">Khung hình dọc 9:16 kèm hiệu ứng chiều sâu trường ảnh và phụ đề thoại</figcaption>
+            </figure>
+            <div>
+              <div class="role-box">
+                <strong>Vai trò cá nhân:</strong> Thực hiện toàn bộ 100% các khâu sản xuất: tạo hình nhân vật người que và bối cảnh bằng Nano Banana, tạo giọng thoại bằng ElevenLabs, xử lý chuyển động, ánh sáng, phụ đề và dựng hoàn thiện trên Google Antigravity.
+              </div>
+              <ul class="project-points">
+                <li>Triển khai trên khung hình dọc 9:16 phù hợp thói quen xem series phim ngắn trên nền tảng di động.</li>
+                <li>Kết hợp hiệu ứng ánh sáng điểm, làm mờ hậu cảnh (depth of field) và nhịp thoại kịch tính để dẫn dắt cảm xúc người xem.</li>
+              </ul>
+              <div class="tags-row">
+                <span class="tag">Nano Banana</span>
+                <span class="tag">ElevenLabs</span>
+                <span class="tag">Google Antigravity</span>
+                <span class="tag">9:16 Short Drama Format</span>
+              </div>
+              <div class="links-bar">
+                <a class="btn btn-primary" href="https://drive.google.com/file/d/1vgecBKgy_A7KK4martu0Dmh8X38iFkSg/view" target="_blank" rel="noopener">Xem Video Stickman 01 (MP4)</a>
+                <a class="btn btn-outline" href="https://drive.google.com/file/d/1IA6F6Xzrdiq6JpTgZp3LAC27EsTOAlMF/view" target="_blank" rel="noopener">Xem Video Stickman 02 (MP4)</a>
+                <a class="btn btn-outline" href="https://drive.google.com/drive/folders/1LlvTbg2p-j-13VPyGt1vaYqEf0fpoAsP" target="_blank" rel="noopener">Thư mục Stickman Video</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 4 -->
+        <article class="project-card">
+          <div class="project-top">
+            <div>
+              <div class="project-cat">Dự án 04 | Dựng Bối Cảnh 3D Phục Vụ Phim Hoạt Hình Lịch Sử</div>
+              <h3 class="project-title">Bối cảnh 3D Chính điện Hùng Vương (Đa góc máy 16:9)</h3>
+            </div>
+            <span class="project-time">Dự án ngoài | 12/2026</span>
+          </div>
+
+          <div class="role-box">
+            <strong>Vai trò cá nhân:</strong> Trực tiếp dựng mô hình không gian 3D (blockout), đi vật liệu chi tiết, thiết lập ánh sáng và xuất bộ ảnh render đa góc máy 16:9 bằng Blender, Substance Painter kết hợp Google Antigravity cho dự án phim người que chủ đề lịch sử (dự án dừng ở giai đoạn hoàn thiện bối cảnh do kế hoạch sản xuất cắt giảm).
+          </div>
+
+          <ul class="project-points">
+            <li>Ứng dụng không gian 3D để khóa cứng tỷ lệ kiến trúc, vị trí đạo cụ (ngai vàng, trống đồng Đông Sơn, bàn bản đồ, lư đồng, đuốc lửa) khi đặt các góc camera toàn cảnh và cận cảnh.</li>
+            <li>Giải pháp kết hợp dựng 3D làm ảnh nền hoặc reference không gian giúp loại bỏ triệt để hiện tượng sai lệch bối cảnh khi đổi góc quay trong sản xuất phim AI.</li>
+          </ul>
+
+          <div class="tags-row">
+            <span class="tag">Blender (.blend)</span>
+            <span class="tag">Substance Painter</span>
+            <span class="tag">Google Antigravity</span>
+            <span class="tag">3D Camera Continuity</span>
+          </div>
+
+          <div class="gallery-3">
+            <figure class="shot-item">
+              <img src="assets/3d_blockout.jpg" alt="Bản dựng khối 3D Blockout Chính điện Hùng Vương" />
+              <figcaption class="shot-caption">Giai đoạn 1: Dựng khối bố cục không gian (3D Blockout 16:9)</figcaption>
+            </figure>
+            <figure class="shot-item">
+              <img src="assets/3d_main.jpg" alt="Bản render hoàn thiện toàn cảnh Chính điện Hùng Vương" />
+              <figcaption class="shot-caption">Giai đoạn 2: Hoàn thiện vật liệu &amp; ánh sáng (Góc máy toàn cảnh chính diện)</figcaption>
+            </figure>
+            <figure class="shot-item">
+              <img src="assets/3d_throne.jpg" alt="Bản render góc cận ngai vàng và trống đồng" />
+              <figcaption class="shot-caption">Góc máy cận cảnh ngai vàng &amp; họa tiết trống đồng giữ đúng tỷ lệ không gian</figcaption>
+            </figure>
+          </div>
+
+          <div class="links-bar">
+            <a class="btn btn-primary" href="https://drive.google.com/drive/folders/1Y_hLfAMOEpg_K4MHop3BqsWD67ujuIBC" target="_blank" rel="noopener">Xem trọn bộ ảnh Render 16:9</a>
+            <a class="btn btn-outline" href="https://drive.google.com/drive/folders/19bb4EMmthIW_gbAf3qIczvWstQNZksbq" target="_blank" rel="noopener">Mở thư mục Bối cảnh 3D &amp; File .blend</a>
+          </div>
+        </article>
+
+        <!-- PROJECT 5 -->
+        <article class="project-card">
+          <div class="project-top">
+            <div>
+              <div class="project-cat">Dự án 05 | Tự Động Hóa Quy Trình Sản Xuất Video AI</div>
+              <h3 class="project-title">Bộ công cụ Google Flow Tool &amp; Extension tải tự động 1080p / 4K</h3>
+            </div>
+            <span class="project-time">Tự phát triển | 2026</span>
+          </div>
+
+          <div class="role-box">
+            <strong>Vai trò cá nhân:</strong> Lên ý tưởng giải pháp, trực tiếp thiết kế luồng xử lý trên Google Flow Tool, viết bộ skill tối ưu prompt trên Gemini và xây dựng tiện ích mở rộng (extension) hỗ trợ xuất file chất lượng cao nhằm rút ngắn thời gian thao tác lặp lại trong sản xuất hàng loạt.
+          </div>
+
+          <div class="tools-subgrid">
+            <div class="tool-box">
+              <div>
+                <h4>01. Workflow làm video từ kịch bản</h4>
+                <p>Công cụ trên Google Flow nối liền mạch quy trình từ một kịch bản đầu vào sang tự động sinh prompt chi tiết, tạo ảnh phân cảnh và sinh video đầu ra.</p>
+              </div>
+              <a class="btn btn-primary" href="https://flow.google.com/shared/tool/462d87b4-b9eb-44a4-b8c2-281c7973f380" target="_blank" rel="noopener">Mở Workflow Tool</a>
+            </div>
+
+            <div class="tool-box">
+              <div>
+                <h4>02. Tool tạo video từ ảnh &amp; prompt</h4>
+                <p>Công cụ Google Flow chuyên biệt cho khâu Image-to-Video, nhận ảnh phân cảnh đã chốt cùng prompt chuyển động để sinh hàng loạt shot video đồng bộ.</p>
+              </div>
+              <a class="btn btn-primary" href="https://flow.google.com/shared/tool/a6f8f6ce-bc5e-4ad1-ad1f-a194d8d917c4" target="_blank" rel="noopener">Mở Image-to-Video Tool</a>
+            </div>
+
+            <div class="tool-box">
+              <div>
+                <h4>03. Extension Animation Episode Builder</h4>
+                <p>Tiện ích mở rộng hỗ trợ tải video đầu ra tự động ở độ phân giải 1080p hoặc 4K, khắc phục giới hạn mặc định chỉ tải được 720p của Google Flow Tool.</p>
+              </div>
+              <a class="btn btn-outline" href="https://drive.google.com/drive/folders/1x9A7SEmf3YfkjSEZ2Nl9xaCVCB_PZKEW" target="_blank" rel="noopener">Xem thư mục Extension</a>
+            </div>
+          </div>
+
+          <div class="tags-row">
+            <span class="tag">Google Flow Tool</span>
+            <span class="tag">Browser Extension (1080p / 4K Auto-Download)</span>
+            <span class="tag">Prompt Automation</span>
+            <span class="tag">C# / Unity / Scripting Mindset</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Portfolio Nguyễn Xuân Hải Vũ | Nhân viên sản xuất phim AI (AI Film Series Creator) | Điện thoại / Zalo: 0366062242 | Email: vuhaixuan13062003@gmail.com
+    </footer>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Xem ảnh phóng to">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script>
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    document.querySelectorAll(".shot-item img").forEach((img) => {
+      img.addEventListener("click", () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add("open");
+      });
+    });
+    lightbox.addEventListener("click", () => {
+      lightbox.classList.remove("open");
+      lightboxImg.src = "";
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        lightbox.classList.remove("open");
+        lightboxImg.src = "";
+      }
+    });
+  </script>
+</body>
+</html>
